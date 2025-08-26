@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Math Fun Game</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.12.0"></script>
+</head>
+<body>
+  <!-- Start Screen -->
+  <div id="startScreen" class="start-screen">
+    <div class="sky-overlay">
+      <div class="sun"></div>
+      <div class="butterfly butterfly1"></div>
+      <div class="butterfly butterfly2"></div>
+      <div class="butterfly butterfly3"></div>
+      <div class="butterfly butterfly4"></div>
+      <canvas id="startRainbow" width="800" height="400"></canvas>
+      <div class="train">
+        <div class="locomotive">
+          <div class="chimney"></div>
+          <div class="train-window"></div>
+          <div class="train-smoke smoke1"></div>
+          <div class="train-smoke smoke2"></div>
+        </div>
+        <div class="train-car car1">
+          <div class="train-window"></div>
+          <div class="train-window"></div>
+        </div>
+        <div class="train-car car2">
+          <div class="train-window"></div>
+          <div class="train-window"></div>
+        </div>
+        <div class="train-wheels">
+          <div class="wheel"></div>
+          <div class="wheel"></div>
+          <div class="wheel"></div>
+          <div class="wheel"></div>
+          <div class="wheel"></div>
+          <div class="wheel"></div>
+        </div>
+      </div>
+      <div class="train-text">A fun math game specially designed for primary school kids!</div>
+      <h1>Welcome to the Math Marathon</h1>
+      <button id="startButton">Start Game</button>
+    </div>
+  </div>
+
+  <!-- Game Content -->
+  <div class="sky" id="gameContent" style="display: none;">
+    <div class="sun"></div>
+    <div class="butterfly butterfly1"></div>
+    <div class="butterfly butterfly2"></div>
+    <div class="butterfly butterfly3"></div>
+    <div class="butterfly butterfly4"></div>
+    <canvas id="rainbow" width="800" height="400"></canvas>
+    <div class="grass"></div>
+    <div class="river"></div>
+    <div class="container">
+      <h1>Number Ninjas</h1>
+      <div class="progress-bar">
+        <div id="progress" class="progress-fill"></div>
+      </div>
+      <div class="game-modes">
+        <button onclick="showMode('puzzle')">Puzzle Mode</button>
+        <button onclick="showMode('quiz')">Quiz Mode</button>
+        <button onclick="showMode('tic-tac-toe')">Tic-Tac-Toe (vs AI)</button>
+      </div>
+
+      <!-- Puzzle Mode -->
+      <div id="puzzle" class="game-section hidden">
+        <h2>Puzzle Mode</h2>
+        <p id="difficulty">Difficulty: 5</p>
+        <div id="question"></div>
+        <input type="number" id="answer" placeholder="Your Answer" />
+        <button onclick="checkAnswer()">Submit</button>
+        <p id="result"></p>
+        <button onclick="newQuestion()">Next Question</button>
+      </div>
+
+      <!-- Quiz Mode -->
+      <div id="quiz" class="game-section hidden">
+        <h2>Quiz Mode</h2>
+        <div id="quiz-question"></div>
+        <div id="quiz-options"></div>
+        <p id="quiz-result"></p>
+        <button onclick="nextQuizQuestion()">Next Question</button>
+      </div>
+
+      <!-- Tic-Tac-Toe Mode -->
+      <div id="tic-tac-toe" class="game-section hidden">
+        <h2>Tic-Tac-Toe (You are X, AI is O)</h2>
+        <div id="tic-tac-toe-grid"></div>
+        <p id="ttt-result"></p>
+        <button onclick="resetTicTacToe()">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background Music -->
+  <audio id="backgroundMusic" loop>
+    <source src="Candy Crush Loop 5.mp3" type="audio/mpeg" />
+    Your browser does not support the audio element.
+  </audio>
+  <!-- Sound Effects -->
+  <audio id="correctSound" src="https://www.soundjay.com/buttons/beep-01a.mp3"></audio>
+  <audio id="wrongSound" src="https://www.soundjay.com/buttons/beep-02.mp3"></audio>
+  <audio id="winSound" src="https://www.soundjay.com/buttons/beep-03.mp3"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
